@@ -1,0 +1,3 @@
+# V0.6 UI quality gate
+
+The build installs the upstream UI/UX Pro Max skill at pinned commit b9f48bb1bfda323a5fc64a9f0fdcb9870183be88 and generates a project design-system report. No skill or external service is needed at runtime. The desktop overlay is applied to the verified V0.5 source before tests. The design follows semantic color tokens, accessible focus states, restrained motion, stable layout, consistent spacing and labeled controls. The previous browser test's CSP EvalError is addressed using actual rendered chart DOM attributes rather than wait_for_function string evaluation; CSP remains unchanged. Both themes, every page, multi-bearing CRUD, trends and plot controls are tested before EXE packaging. Windows hardware/NI validation remains out of scope.

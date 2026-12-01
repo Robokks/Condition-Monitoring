@@ -1,4 +1,4 @@
-name: Condition Monitoring V0.5 - Windows x64
+name: Condition Monitoring V0.6 - Windows x64
 on:
   push:
     branches: [main]
@@ -29,6 +29,20 @@ jobs:
           $ui = 'ConditionMonitoring_v05_Web_UI.zip'
           if ((Get-FileHash $ui -Algorithm SHA256).Hash.ToLower() -ne '2aaaf4837de6083c9b67ba0e51d260b37afb6e075b8dcaf703c5def616b5f09a') { throw 'V0.5 checksum mismatch' }
           Expand-Archive -Path $ui -DestinationPath cm-src -Force
+      - name: Install pinned UI UX Pro Max skill
+        uses: actions/checkout@v4
+        with:
+          repository: nextlevelbuilder/ui-ux-pro-max-skill
+          ref: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88
+          path: ux-skill
+          persist-credentials: false
+      - name: Apply industrial desktop design
+        run: |
+          python ux-skill/.claude/skills/ui-ux-pro-max/scripts/search.py "industrial analytics dashboard desktop monitoring" --design-system -p "Condition Monitoring" --density 8 --motion 2 --persist --output-dir (Join-Path $PWD 'cm-src')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ui-v06/apply.py cm-src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item ui-v06/browser_smoke.py cm-src/tests/browser_smoke.py -Force
       - name: Install dependencies
         working-directory: cm-src
         run: |
@@ -51,11 +65,18 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path screenshots -Force
           python tests/browser_smoke.py screenshots
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ConditionMonitoring-UI-Screenshots
           path: cm-src/screenshots/*.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ConditionMonitoring-Design-System
+          path: cm-src/design-system/
           if-no-files-found: ignore
       - name: Build native desktop EXE
         working-directory: cm-src

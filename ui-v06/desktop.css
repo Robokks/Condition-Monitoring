@@ -1,0 +1,88 @@
+/* CM 0.6 — industrial desktop design tokens; UI/UX Pro Max guidance */
+:root{--bg:#eef2f6;--card:#fff;--ink:#172635;--muted:#495d70;--border:#d0dbe5;--blue:#155ebc;--soft:#e8f1fd;--header:#14283d;--grid:#e2e8ef;--good:#086b55;--bad:#b42332;--space:8px;--radius:8px;--focus:#1664c9;--shadow:0 1px 3px #14283d0a}
+body.dark{--bg:#101923;--card:#1a2633;--ink:#f0f4f8;--muted:#b6c4d2;--border:#3c4d5e;--blue:#82b8ff;--soft:#263d54;--grid:#344556;--good:#67dfb8;--bad:#ff9aa5;--focus:#91c2ff;--shadow:none}
+body{font:14px/1.5 'Segoe UI Variable','Segoe UI',Arial,sans-serif}
+#app{height:100vh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;overflow:hidden}
+header{height:auto;min-height:64px;padding:12px 24px;flex-wrap:wrap;gap:12px}
+.header-right{flex-wrap:wrap;gap:8px}
+button,input:not([type=checkbox]):not([type=color]),select{min-height:38px;border-radius:6px}
+button{transition:background-color .14s,border-color .14s,color .14s}
+button:active:not(:disabled){filter:brightness(.93)}
+button:focus-visible,input:focus-visible,select:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header button:focus-visible,header select:focus-visible{outline-color:#a9ceff}
+button.primary{background:#155ebc;border-color:#155ebc;color:#fff}
+button.primary:hover:not(:disabled){background:#104e9f}
+button:disabled{opacity:.52}
+#theme{min-width:40px}
+nav{height:auto;min-height:48px;gap:8px;padding:0 24px}
+nav button,.subnav button{min-height:44px;padding:0 16px}
+nav button.active,.subnav button.active{background:var(--soft);border-bottom:3px solid var(--blue)}
+.subnav{min-height:44px;gap:8px;flex-wrap:wrap;padding:0 24px}
+.subnav>div:first-child{flex-wrap:wrap;gap:0;overflow:visible;flex:1;min-width:0}
+.subnav button{min-height:40px;padding:0 12px}
+#live-status{white-space:nowrap;font-size:12px}
+main{height:auto;min-height:0;min-width:0;overflow:auto;padding:20px 24px 24px;scrollbar-gutter:stable}
+footer{height:auto;min-height:32px;gap:12px;font-size:12px}
+#diagnostics{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer>span:last-child{white-space:nowrap}
+.pagehead{margin-bottom:16px;align-items:flex-start}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.45px}
+h2{font-size:20px;line-height:1.35}
+h3{font-size:15px;line-height:1.35}
+.pagehead p,.subtle,small{font-size:13px;color:var(--muted)}
+.panel,.metric{border-radius:var(--radius);box-shadow:var(--shadow)}
+.panelhead{min-height:52px;padding:10px 16px;background:var(--card)}
+.panelbody{padding:16px}
+.panel+.panel{margin-top:16px}
+.grid2,.grid3,.split,.config-layout{gap:16px}
+.grid2>.panel,.grid3>.panel,.config-layout>.panel,.feature-workspace>.panel{margin-top:0}
+.metrics{gap:8px;margin-bottom:16px}
+.metric{padding:12px 14px;border-top:3px solid var(--channel-accent,var(--border))}
+.metric strong{font-size:22px;line-height:1.3;letter-spacing:-.4px}
+.metric small{font-size:12px;line-height:1.45}
+.toolbar{gap:8px 12px}
+.toolbar label.check{padding:4px 7px;min-height:36px;border:1px solid var(--border);border-radius:6px;background:var(--card)}
+label{font-size:13px;color:var(--muted);gap:6px}
+label.check{min-height:32px;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;flex-shrink:0}
+input[type=color]{height:36px;width:40px}
+.formgrid{gap:16px 20px;max-width:1040px}
+.formgrid .full{min-width:0}
+.formgrid input,.formgrid select{min-width:0}
+.form-actions{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.note{margin-top:12px;border-left:3px solid var(--blue);padding:12px 16px;font-size:13px;color:var(--ink)}
+table{font-size:13px}
+th,td{padding:10px 12px}
+th{color:var(--ink);font-weight:650;background:var(--bg)}
+td{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 45%,var(--card))}
+tbody tr:hover,tbody tr.selected{background:var(--soft)}
+tr[tabindex]{cursor:pointer}
+.tablewrap{max-height:480px;scrollbar-gutter:stable}
+.config-layout{grid-template-columns:minmax(200px,260px) minmax(0,1fr)}
+.model-list button{min-height:54px;padding:10px 12px}
+.model-list button.active{border-left:4px solid var(--blue)}
+.chart{height:clamp(390px,54vh,620px)}
+.chart.big{height:clamp(440px,65vh,760px)}
+.chart.trend{height:clamp(250px,34vh,360px)}
+.chart.short{height:clamp(300px,40vh,460px)}
+.feature-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.feature-workspace .tablewrap{max-height:520px}
+.feature-workspace th,.feature-workspace td{padding:9px 8px;font-size:12px}
+.feature-workspace .chart{height:clamp(390px,56vh,650px)}
+#plottools{border-bottom:1px solid var(--border)}
+.login{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+.login-cover{padding:48px;background:linear-gradient(135deg,#10283e,#1d4262)}
+.login-cover h1{font-size:clamp(34px,4.4vw,60px);letter-spacing:-1.3px}
+.login-form{width:min(420px,86%);gap:16px;background:var(--card);padding:32px;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 36px #14283d10}
+.login-form input,.login-form button{height:44px}
+.login-form h2{font-size:28px}
+dialog{padding:24px;width:min(760px,94vw);max-height:90vh}
+dialog .form-actions{position:sticky;bottom:-24px;background:var(--card);padding-bottom:12px;z-index:2}
+dialog .error{margin-top:12px;line-height:1.5}
+#toast{max-width:min(480px,90vw)}
+@media(min-width:1550px){.feature-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:1250px){main{padding:16px}header,nav,.subnav,footer{padding-left:16px;padding-right:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.subnav button{padding:0 10px}.config-layout{grid-template-columns:210px minmax(0,1fr)}.login-cover{padding:32px}}
+@media(max-width:1080px){.grid2{grid-template-columns:minmax(0,1fr)}.chart.big{height:520px}.config-layout{grid-template-columns:190px minmax(0,1fr)}#live-status{width:100%;padding-bottom:4px}}
+@media(max-width:700px){.login{grid-template-columns:1fr}.login-cover{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.config-layout,.formgrid{grid-template-columns:1fr}nav{flex-wrap:wrap}.pagehead{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
