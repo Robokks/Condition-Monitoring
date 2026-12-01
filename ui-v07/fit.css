@@ -1,0 +1,50 @@
+/* V0.7: viewport-first industrial monitoring workspace */
+#app:has(main.fit-workspace) header{min-height:50px;padding:5px 16px;gap:8px}
+#app:has(main.fit-workspace) header .logo{width:32px;height:32px;border-radius:7px}
+#app:has(main.fit-workspace) header .brand small{margin-top:0}
+#app:has(main.fit-workspace) header button,#app:has(main.fit-workspace) header select{min-height:32px;padding:4px 9px}
+#app:has(main.fit-workspace) nav{min-height:36px;height:36px;padding:0 16px}
+#app:has(main.fit-workspace) nav button{min-height:36px;padding:0 12px}
+#app:has(main.fit-workspace) .subnav{min-height:34px;padding:0 16px;gap:4px}
+#app:has(main.fit-workspace) .subnav>div:first-child{min-height:34px}
+#app:has(main.fit-workspace) .subnav button{min-height:34px;padding:0 10px}
+#app:has(main.fit-workspace) #live-status{width:auto;padding:0}
+#app:has(main.fit-workspace) footer{min-height:26px;height:26px;padding:0 16px}
+main.fit-workspace{display:flex;flex-direction:column;gap:8px;padding:8px 12px 10px;overflow:hidden;scrollbar-gutter:auto;min-width:0;min-height:0}
+.fit-workspace .pagehead{flex:none;align-items:center;margin:0;gap:8px;min-height:34px}
+.fit-workspace .pagehead h1{font-size:19px;line-height:1.2}
+.fit-workspace .pagehead p{font-size:11px;line-height:1.25;margin:2px 0 0}
+.fit-workspace .pagehead button,.fit-workspace button,.fit-workspace select{min-height:30px;padding:3px 8px;font-size:12px}
+.fit-workspace .metrics{flex:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0}
+.fit-workspace .metric{padding:5px 8px;border-top-width:2px;min-width:0;display:grid;gap:0}
+.fit-workspace .metric strong{font-size:17px;margin:1px 0;line-height:1.2}
+.fit-workspace .metric small{font-size:11px;line-height:1.2}
+.fit-workspace .panel{display:flex;flex-direction:column;min-height:0;min-width:0;margin:0}
+.fit-workspace .panelhead{flex:none;min-height:32px;padding:4px 10px;gap:4px}
+.fit-workspace .panelhead h3{font-size:12px}
+.fit-workspace .panelbody{flex:none;padding:5px 8px}
+.fit-workspace .toolbar{gap:4px 6px;align-items:center}
+.fit-workspace .toolbar label{font-size:11px;gap:4px}
+.fit-workspace .toolbar label.check{min-height:28px;padding:2px 5px}
+.fit-workspace input[type=checkbox]{width:14px;height:14px}
+.fit-workspace .chart,.fit-workspace .chart.big,.fit-workspace .chart.short,.fit-workspace .chart.trend,.fit-workspace .feature-workspace .chart{flex:1 1 0;min-height:0;height:auto;max-height:none;width:100%;overflow:hidden}
+.fit-workspace .chart .empty{padding:12px}
+.fit-workspace > .panel{flex:1 1 0}
+.fit-workspace .feature-workspace,.fit-workspace .fit-prognosis-body,.fit-workspace .fit-telegram-body{flex:1 1 0;min-height:0;min-width:0;display:grid;gap:8px;align-items:stretch}
+.fit-workspace .feature-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.fit-workspace .feature-workspace>section{height:100%}
+.fit-workspace #features,.fit-workspace #prognosis-table,.fit-workspace #telegram-values{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+.fit-workspace .tablewrap{flex:1 1 0;min-height:0;max-height:none;overflow:auto;scrollbar-gutter:stable}
+.fit-workspace th,.fit-workspace td{font-size:11px;padding:5px 7px}
+.fit-workspace .fit-prognosis-body{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.fit-workspace .fit-telegram-body{grid-template-columns:minmax(0,1fr) minmax(175px,23%)}
+.fit-workspace #trendgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;min-width:0;min-height:0;align-items:stretch}
+.fit-workspace #trendgrid.one-trend{grid-template-columns:minmax(0,1fr)}
+.fit-workspace #trendgrid .panelhead{flex-wrap:wrap}
+.fit-workspace #trendgrid .panelhead .toolbar{gap:3px}
+.fit-workspace #trendgrid .panelhead button{min-height:26px;padding:2px 5px;font-size:11px}
+.fit-workspace #trend-page-label{font-size:11px;white-space:nowrap}
+@media(max-width:1200px){.fit-workspace .feature-workspace{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.fit-workspace .fit-prognosis-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)}.fit-workspace .fit-telegram-body{grid-template-columns:minmax(0,1fr) minmax(165px,21%)}}
+@media(max-width:850px){.fit-workspace .feature-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}.fit-workspace .fit-telegram-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr)}.fit-workspace .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.fit-workspace .pagehead p{display:none}}
+@media(max-height:760px){.fit-workspace .pagehead p{display:none}.fit-workspace .metric{padding:4px 7px}.fit-workspace .metric strong{font-size:15px}.fit-workspace .panelhead{min-height:28px;padding:3px 8px}}
+/* Keep configuration forms scrollable; do not squeeze entries or buttons. */

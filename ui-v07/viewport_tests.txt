@@ -1,0 +1,31 @@
+                    # User-reported defect: plot grid clipped below desktop viewport.
+                    def assert_fits(ids,subplots=None):
+                        deadline=time.monotonic()+20
+                        while time.monotonic()<deadline:
+                            main=page.locator('#main').bounding_box()
+                            ok=bool(main)
+                            for id in ids:
+                                b=page.locator('#'+id).bounding_box()
+                                ok=ok and b and b['height']>=75 and b['y']>=main['y']-2 and b['y']+b['height']<=main['y']+main['height']+2 and b['x']>=main['x']-2 and b['x']+b['width']<=main['x']+main['width']+2
+                                if ok and subplots:
+                                    drags=page.locator('#'+id+' .draglayer .nsewdrag')
+                                    ok=drags.count()==subplots
+                                    if ok:
+                                        for j in range(drags.count()):
+                                            dbox=drags.nth(j).bounding_box()
+                                            ok=ok and dbox and dbox['height']>=35 and dbox['y']>=b['y']-2 and dbox['y']+dbox['height']<=b['y']+b['height']+2
+                            if ok:return
+                            time.sleep(.25)
+                        raise AssertionError(f'Plot(s) outside viewport or clipped: {ids}, {page.viewport_size}')
+                    for width,height in [(1649,870),(1366,768),(1040,700)]:
+                        page.set_viewport_size({'width':width,'height':height})
+                        for group,sub in [('Time Domain','Vibration Data'),('Frequency Domain','FFT'),('Frequency Domain','Power Spectrum')]:
+                            go(group,sub);page.select_option('#layout','Grid');graph('spectrum',6);assert_fits(['spectrum'],6);shot(f'fit_{width}_{sub.replace(" ","_")}')
+                        for sub in ['GMF','BMF']:
+                            go('Frequency Domain',sub);graph('spectrum',2);assert_fits(['spectrum']);shot(f'fit_{width}_{sub}')
+                        go('Time Domain','Telegram Data');graph('trend0',2);graph('trend1',2);assert_fits(['trend0','trend1']);shot(f'fit_{width}_telegram')
+                        for sub in ['Prognosis A','Prognosis B']:
+                            go('Prognosis',sub);graph('prognosis-plot',1);assert_fits(['prognosis-plot']);shot(f'fit_{width}_{sub.replace(" ","_")}')
+                    # Live resize without switching page, verifies Plotly recalculates all axes.
+                    go('Frequency Domain','FFT');page.select_option('#layout','Grid');graph('spectrum',6);page.set_viewport_size({'width':1649,'height':870});assert_fits(['spectrum'],6)
+                    print('PASS: all monitoring pages fit at three desktop sizes; six actual subplot areas visible; live resize')

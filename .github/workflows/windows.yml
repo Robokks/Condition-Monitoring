@@ -1,4 +1,4 @@
-name: Condition Monitoring V0.6 - Windows x64
+name: Condition Monitoring V0.7 - Windows x64
 on:
   push:
     branches: [main]
@@ -43,6 +43,8 @@ jobs:
           python ui-v06/apply.py cm-src
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item ui-v06/browser_smoke.py cm-src/tests/browser_smoke.py -Force
+          python ui-v07/apply.py cm-src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install dependencies
         working-directory: cm-src
         run: |
