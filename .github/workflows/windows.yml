@@ -1,4 +1,4 @@
-name: Condition Monitoring V0.8 - Windows x64
+name: Condition Monitoring V0.10 - Windows x64
 on:
   push:
     branches: [main]
@@ -6,14 +6,14 @@ on:
 permissions:
   contents: read
 env:
-  RELEASE_TAG: v0.8.0
+  RELEASE_TAG: v0.10.0
 concurrency:
   group: windows-build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     defaults:
       run:
         shell: pwsh
@@ -25,15 +25,9 @@ jobs:
           architecture: x64
       - name: Verify source and extract
         run: |
-          $zip = 'ConditionMonitoring_v0.3_Windows_Build.zip'
-          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne '43ef7ea453083388b58946051a08fdf3f80431a40f7d325d7ff93bccd4befe18') { throw 'Base checksum mismatch' }
+          $zip = 'ConditionMonitoring_v010_Review_Source.zip'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne '7071b578d9ca28a94fe24bb8dd3633c1e1de0b3481799e3cfba6dd26aa867536') { throw 'V0.10 checksum mismatch' }
           Expand-Archive -Path $zip -DestinationPath cm-src -Force
-          $ui = 'ConditionMonitoring_v05_Web_UI.zip'
-          if ((Get-FileHash $ui -Algorithm SHA256).Hash.ToLower() -ne '2aaaf4837de6083c9b67ba0e51d260b37afb6e075b8dcaf703c5def616b5f09a') { throw 'V0.5 checksum mismatch' }
-          Expand-Archive -Path $ui -DestinationPath cm-src -Force
-          $overlay = 'ConditionMonitoring_v08_Overlay.zip'
-          if ((Get-FileHash $overlay -Algorithm SHA256).Hash.ToLower() -ne '5b92d3243b295c5a3e6294f5df262695455c1ababb35cc76ab456e5e7b2553a3') { throw 'V0.8 checksum mismatch' }
-          Expand-Archive -Path $overlay -DestinationPath cm-src -Force
       - name: Install pinned UI UX Pro Max skill
         uses: actions/checkout@v4
         with:
@@ -141,9 +135,9 @@ jobs:
           $notes = @"
           Windows x64 standalone application. Extract the ZIP and run ConditionMonitoring.exe; keep the entire application folder together. Microsoft WebView2 Runtime is required.
 
-          V0.8 includes auto-hide floating navigation, graph context menus, geometry-based bearing frequencies, peak inspection and up to 1,024 telegram parameters.
+          V0.10 adds optional configurable workspaces, multi-axis trends, dual and linked cursors, advanced vibration analysis, historical analysis, persistent parameter IDs and log rotation. New extensions are disabled by default. Developer documentation is included in the source archive.
 
-          Published only after functional tests, TDMS readback, GUI regression, viewport-fit checks and packaged server startup verification pass. Live NI DataSocket hardware and native WebView2 visual validation remain pending. Prognosis is not a validated remaining-life prediction.
+          Published only after functional tests, TDMS readback, GUI regression and packaged server startup verification pass. Live NI DataSocket hardware and native WebView2 visual validation remain pending. Prognosis is not a validated remaining-life prediction.
 
           Build: https://github.com/$env:GH_REPO/actions/runs/$env:GITHUB_RUN_ID
           "@

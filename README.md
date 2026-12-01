@@ -1,20 +1,15 @@
-# Condition Monitoring V0.8 — Windows desktop
+# Condition Monitoring V0.10
 
-**[Download latest verified Windows release](https://github.com/Robokks/Condition-Monitoring/releases/latest)** · [All releases](https://github.com/Robokks/Condition-Monitoring/releases) · [Build results](https://github.com/Robokks/Condition-Monitoring/actions)
+[Latest tested Windows release](https://github.com/Robokks/Condition-Monitoring/releases/latest) · [All releases](https://github.com/Robokks/Condition-Monitoring/releases) · [Build results](https://github.com/Robokks/Condition-Monitoring/actions)
 
-Download `ConditionMonitoring-Windows-x64.zip`, extract it, and run `ConditionMonitoring/ConditionMonitoring.exe`. Keep the entire application directory together. Microsoft WebView2 Runtime is required; NI DataSocket components are required for hardware acquisition.
+## Windows application
 
-## V0.8 changes
+Download ConditionMonitoring-Windows-x64.zip from the desired release, extract it, and run ConditionMonitoring/ConditionMonitoring.exe. Keep the complete application folder together. The folder and executable names remain unchanged. Microsoft WebView2 Runtime is required. NI DataSocket software is required for live acquisition.
 
-- Floating translucent navigation with 3-second auto-hide, left-edge reveal, pin and icon-only collapse.
-- Per-graph context menus for properties, cursor, colors, zoom, pan, auto scale, freeze and PNG export.
-- Graphical bearing geometry entry and automatic BPFO/BPFI/BSF/FTF calculation; retained legacy multipliers.
-- GMF/BMF measured-peak inspection with expected frequency and tolerance band.
-- Up to 1024 DBL telegram parameters, searchable grouped mapping, ordered bulk import, 24 trend views with up to 16 parameters each and four visible trend plots per page.
-- Six-channel vibration, FFT, power/PSD, prognosis A/B and TDMS/CSV recording.
+## V0.10 source and development
 
-## Build and release
+ConditionMonitoring_v010_Review_Source.zip is the complete reviewed source, not an incremental overlay. Extract it into a clean directory. The included docs/ folder contains architecture, requirements, developer/API guidance, UI/UX and test documentation. Earlier archives are retained for reproducibility. CI checks the exact archive SHA256, runs Python and TDMS tests, browser GUI tests and packaged server startup checks before publishing v0.10.0.
 
-Windows Actions extracts the verified V0.3 base archive, V0.5 web source, and V0.8 integrated overlay in that order. It runs Python functional tests, mandatory TDMS readback, browser regression, screenshot capture and frozen EXE server startup verification. A successful build publishes a release with the Windows ZIP and SHA256 checksum. Earlier releases remain available.
+Features: configurable workspaces, multi-axis trends, graph context menu, dual and linked cursors, spectrum peak inspection, bearing geometry, optional advanced vibration analysis, historical analysis, persistent telegram IDs, and log rotation. New extensions default to disabled. Supports up to 1024 telegram parameters and six vibration channels at 10 kHz.
 
-Local verification: 54 tests passed, one TDMS test skipped locally (npTDMS unavailable). Browser and Windows verification are required in CI before publishing. Live NI DataSocket hardware testing and native WebView2 visual validation remain pending. No validated remaining-life prediction, production security audit or hardware endurance certification. Bearing geometry assumes a rotating inner race and stationary outer race; actual shaft RPM must be supplied. Simulator data is illustrative.
+Local review: 62 Python tests passed, two TDMS tests skipped locally. Windows CI is required to pass without skipped tests. Native WebView2 visual verification, live NI DataSocket hardware validation and production endurance/security qualification remain pending. Prognosis is not a validated remaining-life prediction.
