@@ -28,6 +28,13 @@ jobs:
             throw 'Source archive checksum mismatch'
           }
           Expand-Archive -Path $zip -DestinationPath cm-src -Force
+      - name: Verify V0.4 UI overlay and extract
+        run: |
+          $ui = 'ConditionMonitoring_v04_UI_Update.zip'
+          if ((Get-FileHash $ui -Algorithm SHA256).Hash.ToLower() -ne '83ea7c57c16d043de1fa288f947e9c90a49cc45e90ad1ec9016740e535bd68be') {
+            throw 'UI archive checksum mismatch'
+          }
+          Expand-Archive -Path $ui -DestinationPath cm-src -Force
       - name: Install dependencies
         working-directory: cm-src
         run: |
@@ -50,10 +57,13 @@ jobs:
           $env:PYTHONPATH = (Get-Location).Path
           $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'CM-GUI'
           python tests/gui_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/gui_modern.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build desktop EXE
         working-directory: cm-src
         run: |
-          python -m PyInstaller --noconfirm --clean --windowed --name ConditionMonitoring --add-data "config.json;." --hidden-import win32com.client --hidden-import pythoncom app.py
+          python -m PyInstaller --noconfirm --clean --windowed --name ConditionMonitoring --add-data "config.json;." --hidden-import win32com.client --hidden-import pythoncom modern_app.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path 'dist/ConditionMonitoring/ConditionMonitoring.exe')) { throw 'EXE missing' }
       - name: Package standalone folder

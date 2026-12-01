@@ -1,11 +1,7 @@
-# Condition Monitoring V0.3
+# Condition Monitoring V0.4
 
-Standalone Python desktop build candidate for LabVIEW DataSocket and offline simulation. The verified source archive is included unchanged. Extract it to view or edit the source and run the local build instructions.
+Windows x64 desktop build candidate. V0.3 source archive provides the engine, acquisition, recorder and simulator. V0.4 UI overlay provides modern_app.py and GUI regression tests. Extract both archives into the same folder (V0.3 first). Run modern_app.py, not app.py, for the updated UI. Windows Actions tests both interfaces before packaging modern_app.py as ConditionMonitoring.exe.
 
-## Windows x64 build
-GitHub Actions runs functional tests, TDMS round-trip testing and a simulator GUI smoke test before PyInstaller packaging. Download the ConditionMonitoring-Windows-x64 artifact from a successful Actions run. Extract the package and keep the entire ConditionMonitoring directory together.
+V0.4: 15 pages, six simultaneous FFTs, overlay, single channel, per-channel visibility, frequency range, peak markers, freeze display, power/PSD/envelope, time/RPM trends, light/dark, separate GMF/BMF, FFT settings, TDMS and prognosis logging pages, channel labels and model definition editors. The full 50 ms telegram drives Prognosis A/B; live DataSocket remains to be validated. Advanced order analysis and planetary kinematics are not implemented. Sensor labels and channel visibility are not hardware enable controls; all six channels are acquired. Master definitions use JSON editors. The simulator default mesh and bearing configuration is illustrative.
 
-## Scope
-Six vibration channels at 10 kHz, one second per block; process telegram every 50 ms; FFT, GMF (four harmonics), BMF, power spectrum, configurable windows, recording and basic telegram prognosis. Advanced order/speed analysis is reserved. Full 14-screen integration and live NI DataSocket validation are pending; not production-ready.
-
-Source archive SHA256: 43ef7ea453083388b58946051a08fdf3f80431a40f7d325d7ff93bccd4befe18.
+Download the Windows artifact from a successful Actions run. Keep the complete ConditionMonitoring folder together.
