@@ -1,15 +1,15 @@
-# Condition Monitoring V0.5 — Web Desktop
+# Condition Monitoring V0.7 — Windows desktop
 
-Python signal processing and a native Windows WebView2 shell, with local HTML/CSS/Plotly UI. No remote hosting required. Existing source archives retained for earlier versions.
+**[Download latest Windows release](https://github.com/Robokks/Condition-Monitoring/releases/latest)** · [All releases](https://github.com/Robokks/Condition-Monitoring/releases) · [Build results](https://github.com/Robokks/Condition-Monitoring/actions)
 
-## Build
+Download `ConditionMonitoring-Windows-x64.zip`, extract it, and run `ConditionMonitoring/ConditionMonitoring.exe`. Keep the entire application directory together. The filename and application folder remain unchanged across versions. Microsoft WebView2 Runtime is required; NI DataSocket components are required for hardware acquisition.
 
-Extract the V0.3 base archive followed by the V0.5 UI overlay into the same directory. Run build_web_windows.bat or use the Windows Actions workflow. The V0.4 UI overlay is not required. Windows WebView2 Runtime must be installed; NI DataSocket components are needed for live hardware.
+## Features
 
-## New interface
+Python DSP engine and native WebView2 desktop shell; local login; simultaneous six-channel vibration and FFT monitoring, configurable multi-channel telegram trends, Prognosis A/B, power/PSD, GMF and BMF expected-frequency markers, graphical multiple-model libraries, logging, sensor mapping and plot properties. V0.7 adds viewport-fit layouts, independent table scrolling and resize regression checks.
 
-Local first-run account creation and login; Time Domain (vibration and multi-channel telegram trends), Prognosis A/B, Frequency Domain (FFT, power/PSD, GMF, BMF with expected-frequency markers), and Configuration (logging path, filename, recording selection, graphical model and bearing libraries, sensor mapping and FFT settings). Plot properties are editable and persisted. Up to two sensors per model, multiple definitions, up to four harmonics. Six channels at 10 kHz; full 50 ms telegram for Prognosis. UI refresh about one second. Plotly bundled offline.
+## Build and release
 
-## Verification
+Windows Actions extracts the verified V0.3 and V0.5 source archives, applies the V0.6 and V0.7 overlays, runs functional tests, TDMS readback, browser GUI regression and EXE server startup verification. A successful build publishes a versioned GitHub Release containing the Windows application ZIP and SHA256 checksum. Increment `RELEASE_TAG` in the workflow for each future release. Previous releases remain available.
 
-45 local Python tests passed; TDMS readback was skipped locally due to unavailable dependency. Browser smoke was blocked locally by administrator policy, so the Windows workflow runs browser regression tests, captures screenshots, requires TDMS test completion, builds the EXE and verifies frozen local server startup. Windows WebView2 rendering and live NI hardware remain unverified. No production security or endurance certification. Prognosis is not a validated remaining-life prediction. See README_WEB.md in overlay for limitations.
+Live NI DataSocket hardware validation, native WebView2 visual validation and production endurance/security certification remain pending. Prognosis is not a validated remaining-life prediction.
