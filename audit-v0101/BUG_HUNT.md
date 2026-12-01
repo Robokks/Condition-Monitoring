@@ -1,0 +1,3 @@
+# V0.10.1 regression audit
+
+12 reproduced regression failures corrected locally. 74 tests passed; 2 TDMS tests skipped locally because npTDMS is unavailable. Targeted offline frontend test passed: Save layout retains stable accessible name while displaying the dirty indicator, saves and restores across navigation. Windows HTTP/GUI and EXE build gates remain mandatory. Source changes correct tuple telegram recording, stop/drain, failed sessions, stale schema data, freshness, invalid configuration, renamed limits and ambiguous CSV headers. Live DataSocket hardware validation remains pending.
