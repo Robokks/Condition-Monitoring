@@ -1,4 +1,4 @@
-name: Condition Monitoring V0.11.3 - Windows x64
+name: Condition Monitoring V1.0.0 RC1 - Windows x64
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  RELEASE_TAG: v0.11.3
+  RELEASE_TAG: v1.0.0-rc.1
   PLAYWRIGHT_BROWSERS_PATH: '0'
 concurrency:
   group: windows-build-${{ github.ref }}
@@ -60,6 +60,15 @@ jobs:
         run: |
           python datalog-v0113/apply.py cm-src
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Apply V1.0 user management and top navigation
+        run: |
+          python release-v1/apply.py cm-src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Apply V1.0 analysis, alarms and sweep
+        run: |
+          python release-v1/apply_analysis.py cm-src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item release-v1/endurance.py cm-src/tests/endurance.py -Force
       - name: Install dependencies
         working-directory: cm-src
         run: |
@@ -111,6 +120,20 @@ jobs:
           name: ConditionMonitoring-Design-System
           path: cm-src/design-system/
           if-no-files-found: ignore
+      - name: Continuous simulated recording and resource test
+        working-directory: cm-src
+        run: |
+          $env:PYTHONPATH = (Get-Location).Path
+          python tests/endurance.py --seconds 60 --output endurance
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ConditionMonitoring-Endurance
+          path: |
+            cm-src/endurance/resources.csv
+            cm-src/endurance/summary.json
+          if-no-files-found: ignore
       - name: Build native desktop EXE
         working-directory: cm-src
         run: |
@@ -136,6 +159,18 @@ jobs:
           name: ConditionMonitoring-Splash-Validation
           path: cm-src/splash-validation.json
           if-no-files-found: ignore
+      - name: Build fixed-path Windows installer
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw 'Inno Setup 6 compiler missing from Windows runner' }
+          & $iscc release-v1/ConditionMonitoring.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path installer-output/ConditionMonitoring-Setup.exe)) { throw 'Setup executable missing' }
+          (Get-FileHash installer-output/ConditionMonitoring-Setup.exe -Algorithm SHA256).Hash | Set-Content installer-output/ConditionMonitoring-Setup.sha256.txt
+      - name: Test install, upgrade and uninstall
+        run: |
+          & ./release-v1/test_installer.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package complete application folder
         working-directory: cm-src
         run: |
@@ -147,6 +182,11 @@ jobs:
           path: |
             cm-src/ConditionMonitoring-Windows-x64.zip
             cm-src/ConditionMonitoring-Windows-x64.sha256.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ConditionMonitoring-Installer
+          path: installer-output/ConditionMonitoring-Setup.*
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -167,12 +207,18 @@ jobs:
         with:
           name: ConditionMonitoring-Windows-x64
           path: release-files
+      - uses: actions/download-artifact@v4
+        with:
+          name: ConditionMonitoring-Installer
+          path: release-files
       - name: Verify release asset checksum
         shell: pwsh
         run: |
           $zip = 'release-files/ConditionMonitoring-Windows-x64.zip'
           $expected = (Get-Content 'release-files/ConditionMonitoring-Windows-x64.sha256.txt' -Raw).Trim()
           if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Release asset checksum mismatch' }
+          $setupExpected = (Get-Content 'release-files/ConditionMonitoring-Setup.sha256.txt' -Raw).Trim()
+          if ((Get-FileHash 'release-files/ConditionMonitoring-Setup.exe' -Algorithm SHA256).Hash -ne $setupExpected) { throw 'Installer checksum mismatch' }
       - name: Publish GitHub Release
         shell: pwsh
         env:
@@ -186,7 +232,9 @@ jobs:
             exit 0
           }
           $notes = @"
-          Windows x64 standalone application. Extract the ZIP and run ConditionMonitoring.exe; keep the entire application folder together. Microsoft WebView2 Runtime is required.
+          V1.0 release candidate. Install using ConditionMonitoring-Setup.exe or extract the portable ZIP. Microsoft WebView2 Runtime and NI DataSocket are external prerequisites. Setup and EXE are not code-signed.
+
+          V1.0 RC includes local RBAC, top navigation, fixed-folder installer, drivetrain calculator, contextual vibration alarms, simulator sweep, historical TDMS display units, and a continuous simulated recording test. Full live drivetrain model integration, actual hardware validation, extended endurance and signing remain pending.
 
           V0.11.3 changes prognosis A/B and usage CSV logging to readable row-wise timestamped records with stable parameter columns. V0.11.2 adds a native animated Dynaspede startup splash and frozen executable animation test. V0.11.1 adds searchable prognosis, recorded timestamp playback, network metrics, per-file size rotation and corrects the Playwright browser cache path. V0.11.0 adds resource monitoring, read-only LabVIEW CSV test control and selectable live vibration engineering units. V0.10.3 includes scoped HTTP, session, recorder and replay hardening, a Dynaspede EXE icon and dependency auditing. V0.10.2 fixes asynchronous configuration saving and verifies 256-parameter imports against the actual persisted HTTP result. V0.10.1 fixes recording, shutdown, live state, configuration and workspace-save regressions. V0.10 adds optional configurable workspaces, multi-axis trends, dual and linked cursors, advanced vibration analysis, historical analysis, persistent parameter IDs and log rotation. New extensions are disabled by default. Developer documentation is included in the source archive.
 
@@ -194,5 +242,5 @@ jobs:
 
           Build: https://github.com/$env:GH_REPO/actions/runs/$env:GITHUB_RUN_ID
           "@
-          gh release create $env:RELEASE_TAG 'release-files/ConditionMonitoring-Windows-x64.zip' 'release-files/ConditionMonitoring-Windows-x64.sha256.txt' --repo $env:GH_REPO --target $env:BUILD_SHA --title "Condition Monitoring $env:RELEASE_TAG - Windows x64" --notes $notes --latest
+          gh release create $env:RELEASE_TAG 'release-files/ConditionMonitoring-Windows-x64.zip' 'release-files/ConditionMonitoring-Windows-x64.sha256.txt' 'release-files/ConditionMonitoring-Setup.exe' 'release-files/ConditionMonitoring-Setup.sha256.txt' --repo $env:GH_REPO --target $env:BUILD_SHA --title "Condition Monitoring $env:RELEASE_TAG - Windows x64" --notes $notes --prerelease
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
