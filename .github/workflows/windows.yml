@@ -1,4 +1,4 @@
-name: Condition Monitoring V0.11.2 - Windows x64
+name: Condition Monitoring V0.11.3 - Windows x64
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  RELEASE_TAG: v0.11.2
+  RELEASE_TAG: v0.11.3
   PLAYWRIGHT_BROWSERS_PATH: '0'
 concurrency:
   group: windows-build-${{ github.ref }}
@@ -55,6 +55,10 @@ jobs:
       - name: Apply V0.11.2 animated startup
         run: |
           python startup-v0112/apply.py cm-src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Apply V0.11.3 row-wise prognosis logging
+        run: |
+          python datalog-v0113/apply.py cm-src
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install dependencies
         working-directory: cm-src
@@ -184,7 +188,7 @@ jobs:
           $notes = @"
           Windows x64 standalone application. Extract the ZIP and run ConditionMonitoring.exe; keep the entire application folder together. Microsoft WebView2 Runtime is required.
 
-          V0.11.2 adds a native animated Dynaspede startup splash and frozen executable animation test. V0.11.1 adds searchable prognosis, recorded timestamp playback, network metrics, per-file size rotation and corrects the Playwright browser cache path. V0.11.0 adds resource monitoring, read-only LabVIEW CSV test control and selectable live vibration engineering units. V0.10.3 includes scoped HTTP, session, recorder and replay hardening, a Dynaspede EXE icon and dependency auditing. V0.10.2 fixes asynchronous configuration saving and verifies 256-parameter imports against the actual persisted HTTP result. V0.10.1 fixes recording, shutdown, live state, configuration and workspace-save regressions. V0.10 adds optional configurable workspaces, multi-axis trends, dual and linked cursors, advanced vibration analysis, historical analysis, persistent parameter IDs and log rotation. New extensions are disabled by default. Developer documentation is included in the source archive.
+          V0.11.3 changes prognosis A/B and usage CSV logging to readable row-wise timestamped records with stable parameter columns. V0.11.2 adds a native animated Dynaspede startup splash and frozen executable animation test. V0.11.1 adds searchable prognosis, recorded timestamp playback, network metrics, per-file size rotation and corrects the Playwright browser cache path. V0.11.0 adds resource monitoring, read-only LabVIEW CSV test control and selectable live vibration engineering units. V0.10.3 includes scoped HTTP, session, recorder and replay hardening, a Dynaspede EXE icon and dependency auditing. V0.10.2 fixes asynchronous configuration saving and verifies 256-parameter imports against the actual persisted HTTP result. V0.10.1 fixes recording, shutdown, live state, configuration and workspace-save regressions. V0.10 adds optional configurable workspaces, multi-axis trends, dual and linked cursors, advanced vibration analysis, historical analysis, persistent parameter IDs and log rotation. New extensions are disabled by default. Developer documentation is included in the source archive.
 
           Published only after functional tests, TDMS readback, GUI regression and packaged server startup verification pass. Live NI DataSocket hardware and native WebView2 visual validation remain pending. Prognosis is not a validated remaining-life prediction.
 
