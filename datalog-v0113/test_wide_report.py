@@ -40,8 +40,8 @@ def test_actual_recording_and_timestamp_playback(tmp_path):
     assert len(a[0])==2+7*len(c['tags'])
     assert len(b[0])==2+len(c['relationships'])
     assert [float(x['timestamp']) for x in a]==[st,st+1,st+2]
-    assert a[0]['Input RPM | Current']=='0'
-    assert a[2]['Input RPM | Max']=='2'
+    assert float(a[0]['Input RPM | Current'])==0
+    assert float(a[2]['Input RPM | Max'])==2
     assert a[0]['Input RPM | Slope per s']==''
     assert all(len(row)==len(a[0]) for row in a)
     h=HistoricalReader(tmp_path);name=str(pa.relative_to(tmp_path))
